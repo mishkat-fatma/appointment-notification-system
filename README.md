@@ -4,6 +4,22 @@ A small clinic queue system. The doctor or reception desk registers patients, ge
 
 Built with Node.js, plain HTML/CSS/JavaScript and a JSON file for storage, using KeshavSoft libraries for the JSON database (`@keshavsoft/kschema`), the UI rendering (`@keshavsoft/json-to-dom`) and the project skeleton (`@keshavsoft-org/express-todo`).
 
+## Live demo
+
+| Page | URL |
+|---|---|
+| Home | https://appointment-notification-system-kqmz.onrender.com/ |
+| Doctor desk | https://appointment-notification-system-kqmz.onrender.com/doctor/ |
+| Display (Lobby) | https://appointment-notification-system-kqmz.onrender.com/display/?screen=Lobby |
+| Display (Room 2) | https://appointment-notification-system-kqmz.onrender.com/display/?screen=Room%202 |
+
+Hosted on Render's free plan. Two things to know:
+
+- After 15 minutes without visitors the server sleeps; the first visit after that takes about a minute while it wakes up.
+- Render's free plan does not keep files between restarts, so the appointment list starts empty again after the server has slept or been redeployed. Running locally keeps `Data/Appointments.json` permanently.
+
+Try it: open the doctor desk and one or two displays (click once on each display to allow sound), register a patient, then press **Call next patient**.
+
 ![Doctor desk](docs/screenshots/1-doctor-desk.png)
 ![Display screen](docs/screenshots/2-display-lobby.png)
 
@@ -11,6 +27,7 @@ Built with Node.js, plain HTML/CSS/JavaScript and a JSON file for storage, using
 
 ## Contents
 
+0. [Live demo](#live-demo)
 1. [Features](#1-features)
 2. [Installation and running](#2-installation-and-running)
 3. [KeshavSoft repositories and packages used](#3-keshavsoft-repositories-and-packages-used)
