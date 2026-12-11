@@ -1,0 +1,29 @@
+{
+  "name": "appointment-system",
+  "version": "1.0.0",
+  "description": "Appointment Registration and Notification System built on KeshavSoft libraries (kschema, json-to-dom)",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@keshavsoft/json-to-dom": "^43.1.1",
+    "@keshavsoft/kschema": "^1.18.1",
+    "express": "^5.3.0",
+    "ws": "^8.23.2"
+  },
+  "keywords": [
+    "keshavsoft",
+    "kschema",
+    "json-to-dom",
+    "appointments",
+    "websocket"
+  ]
+}

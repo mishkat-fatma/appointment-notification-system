@@ -1,0 +1,44 @@
+### Use with the VS Code "REST Client" extension (KeshavSoft keeps a rest.http beside each API)
+@base = http://localhost:3000/api/v1/appointments
+
+### Register a patient (Create)
+POST {{base}}/insert
+Content-Type: application/json
+
+{ "PatientName": "Ravi Kumar", "MobileNumber": "9876543210" }
+
+### All appointments (Read)
+GET {{base}}/showAll
+
+### Only waiting ones (kschema filterByColumns)
+GET {{base}}/showAll?status=Waiting
+
+### One appointment
+GET {{base}}/show/1
+
+### Currently called appointment
+GET {{base}}/current
+
+### Public view used by display screens
+GET {{base}}/displayState
+
+### Call appointment 1 (press again to recall)
+POST {{base}}/call/1
+
+### Call the earliest waiting appointment
+POST {{base}}/callNext
+
+### Change status: Waiting | Called | Completed
+PUT {{base}}/status/1
+Content-Type: application/json
+
+{ "Status": "Completed" }
+
+### Edit patient details (Update)
+PUT {{base}}/modify/1
+Content-Type: application/json
+
+{ "PatientName": "Ravi K", "MobileNumber": "9876500000" }
+
+### Delete
+DELETE {{base}}/del/1

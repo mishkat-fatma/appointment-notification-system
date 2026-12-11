@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display | CareQueue</title>
+    <link rel="stylesheet" href="/common/base.css">
+    <link rel="stylesheet" href="/display/display.css">
+
+    <!-- KeshavSoft json-to-dom and its dependencies, served from node_modules by routes.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "@keshavsoft/json-to-dom": "/vendor/json-to-dom/src/index.js",
+            "@keshavsoft/json-to-tag": "/vendor/json-to-tag/src/index.js",
+            "spec-to-dom": "/vendor/spec-to-dom/src/index.js",
+            "json-traversal": "/vendor/json-traversal/src/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="/display/display.js"></script>
+</head>
+<body class="display">
+    <header class="d-top">
+        <div class="brand">
+            <span class="brand-mark">+</span>
+            <span>CareQueue</span>
+            <span class="brand-sub" id="screen-name">Display</span>
+        </div>
+        <div class="d-top-right">
+            <span id="clock" class="d-clock"></span>
+            <span id="connection" class="conn" data-status="connecting">Connecting</span>
+            <button type="button" id="sound-toggle" class="btn btn-sm d-sound">Sound</button>
+        </div>
+    </header>
+
+    <main class="d-main">
+        <section class="d-current" id="current" aria-live="assertive"></section>
+
+        <aside class="d-side">
+            <section class="d-panel">
+                <h2>Up next</h2>
+                <ol class="d-list" id="up-next"></ol>
+            </section>
+            <section class="d-panel">
+                <h2>Recently called</h2>
+                <ol class="d-list" id="recent"></ol>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="d-foot" id="footer"></footer>
+
+    <button type="button" id="sound-banner" class="sound-banner" hidden>
+        Click anywhere to turn on sound announcements
+    </button>
+</body>
+</html>

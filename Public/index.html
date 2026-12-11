@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareQueue | Appointment Registration and Notification</title>
+    <link rel="stylesheet" href="/common/base.css">
+    <style>
+        .home { max-width: 860px; margin: 64px auto; padding: 0 24px; }
+        .home h1 { font-size: 30px; letter-spacing: -0.02em; margin: 22px 0 8px; }
+        .home > p { color: var(--muted); font-size: 16px; }
+        .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 30px; }
+        .tile {
+            display: block;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: var(--ink);
+            transition: border-color 0.15s, transform 0.15s;
+        }
+        .tile:hover { border-color: var(--brand); transform: translateY(-2px); }
+        .tile h2 { font-size: 17px; margin-bottom: 6px; }
+        .tile p { color: var(--muted); font-size: 14px; }
+        .note { margin-top: 28px; font-size: 14px; color: var(--muted); }
+        code { font-family: var(--mono); background: #e9edf3; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <main class="home">
+        <div class="brand"><span class="brand-mark">+</span><span>CareQueue</span></div>
+        <h1>Appointment Registration and Notification</h1>
+        <p>Register patients at the doctor desk and call them to one or more display screens in real time.</p>
+
+        <div class="tiles">
+            <a class="tile" href="/doctor/">
+                <h2>Doctor desk</h2>
+                <p>Register patients, generate appointment numbers, call and update status.</p>
+            </a>
+            <a class="tile" href="/display/?screen=Lobby" target="_blank" rel="noopener">
+                <h2>Display: Lobby</h2>
+                <p>Waiting room screen with sound and spoken announcements.</p>
+            </a>
+            <a class="tile" href="/display/?screen=Room%202" target="_blank" rel="noopener">
+                <h2>Display: Room 2</h2>
+                <p>A second screen. Open as many as you like; all update together.</p>
+            </a>
+        </div>
+
+        <p class="note">Any display can be named with <code>?screen=Name</code>. The doctor desk shows which screens are online.</p>
+    </main>
+</body>
+</html>

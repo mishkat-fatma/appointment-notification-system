@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Desk | CareQueue</title>
+    <link rel="stylesheet" href="/common/base.css">
+    <link rel="stylesheet" href="/doctor/doctor.css">
+
+    <!-- KeshavSoft json-to-dom and its dependencies, served from node_modules by routes.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "@keshavsoft/json-to-dom": "/vendor/json-to-dom/src/index.js",
+            "@keshavsoft/json-to-tag": "/vendor/json-to-tag/src/index.js",
+            "spec-to-dom": "/vendor/spec-to-dom/src/index.js",
+            "json-traversal": "/vendor/json-traversal/src/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="/doctor/doctor.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">+</span>
+            <span>CareQueue</span>
+            <span class="brand-sub">Doctor Desk</span>
+        </a>
+        <div class="topbar-right">
+            <span id="presence" class="presence muted"></span>
+            <span id="connection" class="conn" data-status="connecting">Connecting</span>
+            <a class="btn btn-sm" href="/display/" target="_blank" rel="noopener">Open display screen</a>
+        </div>
+    </header>
+
+    <main class="desk">
+        <aside class="desk-side">
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="form-title">Register patient</h2>
+                    <button type="button" id="cancel-edit" class="btn btn-sm" hidden>Cancel edit</button>
+                </div>
+
+                <form id="patient-form" class="form" novalidate autocomplete="off">
+                    <label class="field">
+                        <span>Patient name</span>
+                        <input name="PatientName" maxlength="60" placeholder="e.g. Ravi Kumar" required>
+                    </label>
+                    <label class="field">
+                        <span>Mobile number</span>
+                        <input name="MobileNumber" inputmode="numeric" maxlength="12" placeholder="10 digit mobile number" required>
+                    </label>
+
+                    <p id="form-error" class="form-error" role="alert"></p>
+
+                    <button type="submit" id="submit-btn" class="btn btn-primary btn-lg btn-block">Register and generate number</button>
+                </form>
+
+                <div id="last-registered"></div>
+            </section>
+
+            <section class="card now-card" id="now-serving" aria-live="polite"></section>
+        </aside>
+
+        <section class="desk-main">
+            <div class="stats" id="stats"></div>
+
+            <section class="card table-card">
+                <div class="table-toolbar">
+                    <h2>Appointments</h2>
+                    <div class="segmented" id="filters" role="tablist"></div>
+                    <input type="search" id="search" class="search" placeholder="Search name, number or mobile">
+                </div>
+
+                <div class="table-wrap">
+                    <table class="appt-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Patient</th>
+                                <th>Mobile</th>
+                                <th>Registered</th>
+                                <th>Status</th>
+                                <th class="th-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appt-rows"></tbody>
+                    </table>
+                </div>
+                <p id="empty-state" class="empty-state" hidden></p>
+            </section>
+        </section>
+    </main>
+
+    <div id="toasts" class="toast-stack"></div>
+</body>
+</html>
